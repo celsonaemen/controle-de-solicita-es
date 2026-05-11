@@ -1,0 +1,15 @@
+﻿# Python
+__pycache__/
+*.pyc
+backend/pedidos.db
+backend/credentials/token.json
+backend/attachments/*
+!backend/attachments/.gitkeep
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/build/
+
+# Logs
+*.log

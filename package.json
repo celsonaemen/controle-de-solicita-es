@@ -1,0 +1,20 @@
+﻿{
+  "name": "pedidos-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start:backend": "cd backend && set MOCK_MODE=1&& set PORT=5001&& python app.py",
+    "start:frontend": "cd frontend && npm start",
+    "start:electron": "electron .",
+    "start:mock": "concurrently \"npm run start:backend\" \"wait-on http://127.0.0.1:5001/health && npm run mock:reseed\" \"npm run start:frontend\" \"wait-on http://127.0.0.1:5001/health http://127.0.0.1:3000 && npm run start:electron\"",
+    "mock:reset": "powershell -NoProfile -Command \"Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5001/mock/reset\"",
+    "mock:reseed": "powershell -NoProfile -Command \"Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5001/mock/reseed\"",
+    "start": "npm run start:mock"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "electron": "^33.2.0",
+    "wait-on": "^8.0.1"
+  }
+}
